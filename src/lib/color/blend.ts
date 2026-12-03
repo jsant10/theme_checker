@@ -13,7 +13,7 @@ import type { RGBA } from './types'
 
 export function blendOverBackground(_foreground: RGBA, _background: RGBA): RGBA {
   const alpha = Math.max(0, Math.min(1, _foreground.a));
-  if (alpha == 1) {
+  if (alpha === 1) {
     return { r: _foreground.r, g: _foreground.g, b:_foreground.b, a: 1};
   }
   return{

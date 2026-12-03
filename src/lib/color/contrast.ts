@@ -1,4 +1,5 @@
 import type { RGBA } from './types'
+import { relativeLuminance} from "@/lib/color/luminance.ts";
 
 /**
  * Compute the WCAG contrast ratio between two opaque colors.
@@ -12,6 +13,12 @@ import type { RGBA } from './types'
  * Both colors must already be opaque — flatten with `blendOverBackground`
  * first if either came from a token with alpha < 1.
  */
-export function contrastRatio(_a: RGBA, _b: RGBA): number {
-  throw new Error('contrastRatio: not implemented')
+export function contrastRatio(colorA: RGBA, colorB: RGBA): number {
+  const lumA = relativeLuminance(colorA);
+  const lumB = relativeLuminance(colorB);
+
+  const lighter = Math.max(lumA, lumB);
+  const darker = Math.min(lumB, lumB);
+
+  return (lighter + 0.05) / (darker + 0.05);
 }

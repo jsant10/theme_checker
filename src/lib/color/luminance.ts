@@ -12,10 +12,19 @@ import type { RGBA } from './types'
  * color (see `blendOverBackground`) when the source token had alpha.
  */
 
-
-export function relativeLuminance(color: RGBA): number {
-  const linearize = (channel: number): number => {
-    const sRGG = channel / 255;
-    return sRGB <= 0.04045
+function LinearizeChannel(channel8bit: number): number {
+  const srgb = channel8bit / 255;
+  if (srgb <= 0.04045) {
+    return srgb / 12.92;
+  } else{
+    return Math.pow((srgb + 0.055) / 1.055, 2.4);
   }
+
+}
+
+export function relativeLuminance({r, g, b}: RGBA): number {
+  const R = LinearizeChannel(r);
+  const G = LinearizeChannel(g);
+  const B = LinearizeChannel(b);
+  return R * 0.2126 + G * 0.7152 + B * 0.0722
 }
