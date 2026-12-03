@@ -11,6 +11,11 @@ import type { RGBA } from './types'
  * `rgba.a` is ignored — callers must pass an already-flattened/opaque
  * color (see `blendOverBackground`) when the source token had alpha.
  */
-export function relativeLuminance(_rgba: RGBA): number {
-  throw new Error('relativeLuminance: not implemented')
+
+
+export function relativeLuminance(color: RGBA): number {
+  const linearize = (channel: number): number => {
+    const sRGG = channel / 255;
+    return sRGB <= 0.04045
+  }
 }
